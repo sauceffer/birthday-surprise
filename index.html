@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#04030a">
+  <meta name="color-scheme" content="dark">
+  <title>สำหรับเธอคนเดียว ♡</title>
+  <meta name="description" content="จักรวาลเล็ก ๆ ที่ถูกสร้างขึ้นมาเพื่อเธอคนเดียว">
+  <meta property="og:title" content="สำหรับเธอคนเดียว ♡">
+  <meta property="og:description" content="จักรวาลเล็ก ๆ ที่ถูกสร้างขึ้นมาเพื่อเธอคนเดียว">
+  <meta property="og:image" content="assets/gift.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff8fc4'/%3E%3Cstop offset='1' stop-color='%237b3ff2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23100921'/%3E%3Cpath d='M32 49S13 37.5 13 25.2C13 18.8 17.8 14 24 14c3.4 0 6.4 1.6 8 4 1.6-2.4 4.6-4 8-4 6.2 0 11 4.8 11 11.2C51 37.5 32 49 32 49z' fill='url(%23g)'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@200;300;400;500&family=Mali:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-screen="lock">
+
+  <!-- ===== background layers ===== -->
+  <div class="nebula nebula-a" aria-hidden="true"></div>
+  <div class="nebula nebula-b" aria-hidden="true"></div>
+  <div class="nebula nebula-c" aria-hidden="true"></div>
+  <canvas id="space" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="letterbox top" aria-hidden="true"></div>
+  <div class="letterbox bottom" aria-hidden="true"></div>
+  <canvas id="fxCanvas" class="fx-canvas" aria-hidden="true"></canvas>
+  <div class="flash" id="flash" aria-hidden="true"></div>
+  <div class="heart-layer" id="heartLayer" aria-hidden="true"></div>
+
+  <div class="hud" aria-hidden="true">
+    <div class="hud-left"><span class="hud-dot"></span><span>Preview</span></div>
+    <div class="hud-right" id="timecode">00:00:00:00</div>
+  </div>
+
+  <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true" aria-label="ปิดเสียง">
+    <svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13L7.2 14.5H4z"/><path d="M16 8.8a4.4 4.4 0 0 1 0 6.4M18.6 6.2a8 8 0 0 1 0 11.6"/></svg>
+    <svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13L7.2 14.5H4z"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>
+  </button>
+
+  <main id="stage">
+
+    <!-- ================= LOCK ================= -->
+    <section class="screen lock-screen active" id="screen-lock" aria-label="ปลดล็อก">
+      <div class="screen-inner">
+        <div class="lock-card" id="lockCard">
+          <span class="corner tl" aria-hidden="true"></span>
+          <span class="corner tr" aria-hidden="true"></span>
+          <span class="corner bl" aria-hidden="true"></span>
+          <span class="corner br" aria-hidden="true"></span>
+
+          <div class="lock-orb" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M7 10V8a5 5 0 0 1 10 0v2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><rect x="5" y="10" width="14" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="14.6" r="1.5" fill="currentColor"/><path d="M12 15.8v1.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <p class="kicker">A little universe, just for you</p>
+          <h1>ก่อนจะเข้าไป...<br><span class="grad-text">ใส่รหัสลับก่อนนะ</span></h1>
+          <p class="hint-chip"><span aria-hidden="true">✦</span> คำใบ้ · วันสำคัญ</p>
+
+          <form id="lockForm" novalidate>
+            <label class="sr-only" for="codeInput">รหัสผ่าน 6 หลัก</label>
+            <input class="code-input" id="codeInput" type="text" inputmode="numeric" pattern="[0-9]*"
+                   maxlength="6" autocomplete="off" spellcheck="false" placeholder="••••••"
+                   aria-describedby="lockMsg" autofocus>
+            <button class="btn primary lock-btn" type="submit">ปลดล็อกจักรวาล</button>
+          </form>
+
+          <p class="lock-msg" id="lockMsg" role="status" aria-live="polite">รหัส 6 หลัก</p>
+          <p class="lock-foot">สำหรับเธอคนเดียวเท่านั้น <span aria-hidden="true">♡</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CINEMA 1 ================= -->
+    <section class="screen cinema-screen" id="screen-cinema1" aria-label="บทนำ">
+      <div class="subtitles stack" id="subs1"></div>
+      <p class="tap-hint" id="tapHint">แตะเพื่อไปต่อ</p>
+    </section>
+
+    <!-- ================= CAKE ================= -->
+    <section class="screen cake-screen" id="screen-cake" aria-label="เป่าเค้ก">
+      <div class="screen-inner">
+        <header class="screen-head">
+          <p class="kicker">Chapter II</p>
+          <h2>เป่าเทียนกันเถอะ</h2>
+          <p class="lead">หลับตาอธิษฐาน แล้วเป่าเทียนทั้ง 5 เล่มให้หมดเลยนะ</p>
+        </header>
+
+        <div class="cake-stage" id="cakeStage" role="button" tabindex="0" aria-label="เป่าเทียน">
+          <div class="cake-spot" aria-hidden="true"></div>
+          <div class="cake-halo" aria-hidden="true"></div>
+          <div class="cake-bokeh" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="cake-sparkles" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="cake-floor" aria-hidden="true"></div>
+          <div class="cake-glow" aria-hidden="true"></div>
+
+          <svg class="cake" id="cake" viewBox="0 56 440 360" role="img" aria-label="เค้กวันเกิดสองชั้นสีชมพูพร้อมเทียน 5 เล่ม">
+            <defs>
+              <linearGradient id="bodyShade" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#fff" stop-opacity=".18"/>
+                <stop offset=".26" stop-color="#fff" stop-opacity="0"/>
+                <stop offset=".62" stop-color="#000" stop-opacity="0"/>
+                <stop offset=".88" stop-color="#6d1440" stop-opacity=".16"/>
+                <stop offset="1" stop-color="#5b0d36" stop-opacity=".3"/>
+              </linearGradient>
+              <linearGradient id="bodyShadeUp" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#fff" stop-opacity=".2"/>
+                <stop offset=".3" stop-color="#fff" stop-opacity="0"/>
+                <stop offset=".72" stop-color="#8a4a1e" stop-opacity="0"/>
+                <stop offset="1" stop-color="#8a4a1e" stop-opacity=".22"/>
+              </linearGradient>
+              <linearGradient id="tierLow" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#ffd9ea"/><stop offset=".18" stop-color="#ffb9d7"/>
+                <stop offset=".52" stop-color="#ff97c5"/><stop offset=".84" stop-color="#ee6ea8"/>
+                <stop offset="1" stop-color="#cb5088"/>
+              </linearGradient>
+              <linearGradient id="tierLowTop" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fffdf8"/><stop offset=".6" stop-color="#fff1f7"/>
+                <stop offset="1" stop-color="#ffe0ec"/>
+              </linearGradient>
+              <linearGradient id="tierUp" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#fffaf1"/><stop offset=".3" stop-color="#ffe9d2"/>
+                <stop offset=".72" stop-color="#f7cda8"/><stop offset="1" stop-color="#dfa87d"/>
+              </linearGradient>
+              <linearGradient id="tierUpTop" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fff8ef"/><stop offset="1" stop-color="#ffe2ea"/>
+              </linearGradient>
+              <linearGradient id="cream" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fffefb"/><stop offset=".6" stop-color="#fff2f7"/>
+                <stop offset="1" stop-color="#f9d8e4"/>
+              </linearGradient>
+              <linearGradient id="pinkIcing" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ffd9ea"/><stop offset=".55" stop-color="#ffa8cf"/>
+                <stop offset="1" stop-color="#f484b8"/>
+              </linearGradient>
+              <linearGradient id="plateGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fff6e0"/><stop offset=".35" stop-color="#f0d09a"/>
+                <stop offset=".72" stop-color="#c19455"/><stop offset="1" stop-color="#7f5c29"/>
+              </linearGradient>
+              <radialGradient id="plateInner" cx=".5" cy=".4" r=".62">
+                <stop offset="0" stop-color="#fff4da"/><stop offset=".5" stop-color="#f1d3a0"/>
+                <stop offset="1" stop-color="#c99a5c"/>
+              </radialGradient>
+              <radialGradient id="berry" cx=".34" cy=".28" r=".8">
+                <stop offset="0" stop-color="#ff9ab9"/><stop offset=".5" stop-color="#f25584"/>
+                <stop offset="1" stop-color="#c62c58"/>
+              </radialGradient>
+              <radialGradient id="blush" cx=".5" cy=".5" r=".5">
+                <stop offset="0" stop-color="#ff5f9e" stop-opacity=".55"/>
+                <stop offset="1" stop-color="#ff5f9e" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="flameGrad" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0" stop-color="#ff8a2b"/><stop offset=".45" stop-color="#ffd166"/>
+                <stop offset="1" stop-color="#fffbe0"/>
+              </linearGradient>
+              <radialGradient id="warmGlow" cx=".5" cy=".5" r=".5">
+                <stop offset="0" stop-color="#ffd9a0" stop-opacity=".5"/>
+                <stop offset=".45" stop-color="#ffb76b" stop-opacity=".18"/>
+                <stop offset="1" stop-color="#ffb76b" stop-opacity="0"/>
+              </radialGradient>
+              <pattern id="candleStripe" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <rect width="11" height="11" fill="#fff6fa"/><rect width="5.5" height="11" fill="#ff9ecb"/>
+              </pattern>
+              <filter id="softGlow" x="-90%" y="-90%" width="280%" height="280%">
+                <feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+              <filter id="icingShadow" x="-15%" y="-15%" width="130%" height="150%">
+                <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#a33168" flood-opacity=".32"/>
+              </filter>
+            </defs>
+
+            <!-- warm ambient -->
+            <ellipse cx="220" cy="170" rx="190" ry="150" fill="url(#warmGlow)"/>
+
+            <!-- plate -->
+            <ellipse cx="220" cy="396" rx="152" ry="15" fill="#1b071f" opacity=".55"/>
+            <ellipse cx="220" cy="386" rx="178" ry="24" fill="#8c2d60" opacity=".28"/>
+            <ellipse cx="220" cy="380" rx="174" ry="26" fill="url(#plateGrad)"/>
+            <ellipse cx="220" cy="376" rx="166" ry="22" fill="none" stroke="#fff8e8" stroke-opacity=".55" stroke-width="1.3"/>
+            <ellipse cx="220" cy="373" rx="152" ry="18" fill="url(#plateInner)"/>
+            <ellipse cx="220" cy="373" rx="152" ry="18" fill="none" stroke="#8a5c28" stroke-opacity=".4" stroke-width="2"/>
+            <ellipse cx="220" cy="369" rx="118" ry="12" fill="#ff8fbf" opacity=".18"/>
+            <ellipse cx="220" cy="365" rx="92" ry="7" fill="#fff0f6" opacity=".14"/>
+
+            <!-- bottom tier -->
+            <path d="M86 222 L86 344 A134 22 0 0 0 354 344 L354 222 Z" fill="url(#tierLow)"/>
+            <path d="M86 222 L86 344 A134 22 0 0 0 354 344 L354 222 Z" fill="url(#bodyShade)"/>
+            <path d="M86 222 L86 344 A134 22 0 0 0 354 344 L354 222 Z" fill="none" stroke="#ffdcee" stroke-opacity=".35" stroke-width="1.2"/>
+            <ellipse cx="138" cy="290" rx="16" ry="52" fill="#fff" opacity=".13"/>
+            <ellipse cx="332" cy="292" rx="13" ry="48" fill="#7d1e4d" opacity=".2"/>
+            <ellipse cx="220" cy="222" rx="134" ry="24" fill="url(#tierLowTop)"/>
+            <ellipse cx="220" cy="222" rx="134" ry="24" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.2"/>
+            <ellipse cx="186" cy="214" rx="58" ry="10" fill="#fff" opacity=".18"/>
+
+            <!-- cream drips -->
+            <g filter="url(#icingShadow)" fill="url(#cream)">
+              <rect x="88" y="236" width="264" height="22" rx="11"/>
+              <circle cx="102" cy="258" r="15"/><circle cx="126" cy="254" r="10"/>
+              <circle cx="150" cy="259" r="17"/><circle cx="176" cy="255" r="11"/>
+              <circle cx="200" cy="260" r="15"/><circle cx="224" cy="254" r="10"/>
+              <circle cx="248" cy="259" r="17"/><circle cx="274" cy="255" r="11"/>
+              <circle cx="298" cy="260" r="15"/><circle cx="322" cy="255" r="10"/>
+              <circle cx="344" cy="258" r="14"/>
+            </g>
+
+            <!-- top tier -->
+            <ellipse cx="240" cy="230" rx="70" ry="13" fill="#a33168" opacity=".18"/>
+            <path d="M148 150 L148 224 L292 224 L292 150 Z" fill="url(#tierUp)"/>
+            <path d="M148 150 L148 224 L292 224 L292 150 Z" fill="url(#bodyShadeUp)"/>
+            <ellipse cx="220" cy="224" rx="72" ry="14" fill="#e9b98f" opacity=".55"/>
+            <ellipse cx="170" cy="196" rx="9" ry="24" fill="#fff" opacity=".18"/>
+            <ellipse cx="286" cy="198" rx="8" ry="22" fill="#7d4a2a" opacity=".12"/>
+            <ellipse cx="220" cy="150" rx="72" ry="14" fill="url(#tierUpTop)"/>
+            <ellipse cx="220" cy="150" rx="72" ry="14" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1"/>
+            <ellipse cx="200" cy="146" rx="32" ry="6" fill="#fff" opacity=".25"/>
+
+            <!-- pink icing -->
+            <g filter="url(#icingShadow)" fill="url(#pinkIcing)">
+              <rect x="149" y="156" width="142" height="16" rx="8"/>
+              <circle cx="160" cy="172" r="9"/><circle cx="176" cy="170" r="6.5"/>
+              <circle cx="192" cy="174" r="10"/><circle cx="210" cy="170" r="7"/>
+              <circle cx="226" cy="175" r="9"/><circle cx="244" cy="170" r="7"/>
+              <circle cx="260" cy="174" r="10"/><circle cx="276" cy="170" r="7"/>
+              <circle cx="288" cy="172" r="8"/>
+            </g>
+
+            <!-- strawberries on the ring -->
+            <g transform="translate(124 226)">
+              <path d="M0 -7C9 -7 12 1 8 7 5 12 -5 12 -8 7-12 1-9-7 0-7Z" fill="url(#berry)"/>
+              <path d="M0 -6C4 -2 4 8 0 11-4 8-4-2 0-6Z" fill="#fff" opacity=".22"/>
+              <path d="M-7-7q7-5 14 0-7 3-14 0Z" fill="#4fb06a"/>
+              <path d="M0-9v-4" stroke="#3d8a52" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="-3" cy="0" r=".9" fill="#fff" opacity=".8"/>
+              <circle cx="3" cy="2" r=".9" fill="#fff" opacity=".8"/>
+              <circle cx="0" cy="6" r=".9" fill="#fff" opacity=".8"/>
+            </g>
+            <g transform="translate(316 226)">
+              <path d="M0 -7C9 -7 12 1 8 7 5 12 -5 12 -8 7-12 1-9-7 0-7Z" fill="url(#berry)"/>
+              <path d="M0 -6C4 -2 4 8 0 11-4 8-4-2 0-6Z" fill="#fff" opacity=".22"/>
+              <path d="M-7-7q7-5 14 0-7 3-14 0Z" fill="#4fb06a"/>
+              <path d="M0-9v-4" stroke="#3d8a52" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="-3" cy="0" r=".9" fill="#fff" opacity=".8"/>
+              <circle cx="3" cy="2" r=".9" fill="#fff" opacity=".8"/>
+              <circle cx="0" cy="6" r=".9" fill="#fff" opacity=".8"/>
+            </g>
+
+            <!-- decorations -->
+            <g fill="#ffd479" opacity=".95">
+              <rect x="108" y="292" width="12" height="4.5" rx="2.2" transform="rotate(28 114 294)"/>
+              <rect x="122" y="330" width="11" height="4.2" rx="2.1" transform="rotate(-20 127 332)"/>
+              <rect x="318" y="290" width="12" height="4.5" rx="2.2" transform="rotate(-26 324 292)"/>
+              <rect x="300" y="332" width="11" height="4.2" rx="2.1" transform="rotate(18 305 334)"/>
+              <rect x="168" y="342" width="11" height="4.2" rx="2.1" transform="rotate(12 173 344)"/>
+              <rect x="256" y="344" width="11" height="4.2" rx="2.1" transform="rotate(-14 261 346)"/>
+            </g>
+            <g fill="#fff4fa" opacity=".9">
+              <circle cx="104" cy="312" r="2.2"/><circle cx="332" cy="312" r="2.2"/>
+              <circle cx="140" cy="300" r="1.8"/><circle cx="296" cy="302" r="1.8"/>
+              <circle cx="188" cy="348" r="1.8"/><circle cx="252" cy="350" r="1.8"/>
+            </g>
+            <g fill="#ff8fbf" opacity=".5">
+              <circle cx="118" cy="338" r="2"/><circle cx="320" cy="340" r="2"/>
+              <circle cx="150" cy="350" r="1.7"/><circle cx="290" cy="352" r="1.7"/>
+            </g>
+
+            <!-- cute face -->
+            <g class="cake-face">
+              <ellipse cx="163" cy="318" rx="15" ry="8" fill="url(#blush)"/>
+              <ellipse cx="277" cy="318" rx="15" ry="8" fill="url(#blush)"/>
+              <g class="face-eyes" fill="#5c2441">
+                <ellipse cx="192" cy="302" rx="7" ry="9.5"/>
+                <ellipse cx="248" cy="302" rx="7" ry="9.5"/>
+                <circle cx="194.4" cy="298.6" r="2.6" fill="#fff" opacity=".92"/>
+                <circle cx="250.4" cy="298.6" r="2.6" fill="#fff" opacity=".92"/>
+              </g>
+              <g class="face-happy" fill="none" stroke="#5c2441" stroke-width="4" stroke-linecap="round">
+                <path d="M184 305q8-10 16 0"/>
+                <path d="M240 305q8-10 16 0"/>
+              </g>
+              <path d="M207 316q13 13 26 0" fill="none" stroke="#5c2441" stroke-width="4" stroke-linecap="round"/>
+            </g>
+
+            <!-- candles -->
+            <g id="candles">
+              <g>
+                <rect x="164.5" y="115" width="11" height="44" rx="5.5" fill="url(#candleStripe)" stroke="#ffc4dd" stroke-width=".6"/>
+                <path d="M170 115v-5" stroke="#5b3a2a" stroke-width="1.8" stroke-linecap="round"/>
+              </g>
+              <g>
+                <rect x="189.5" y="115" width="11" height="44" rx="5.5" fill="url(#candleStripe)" stroke="#ffc4dd" stroke-width=".6"/>
+                <path d="M195 115v-5" stroke="#5b3a2a" stroke-width="1.8" stroke-linecap="round"/>
+              </g>
+              <g>
+                <rect x="214.5" y="115" width="11" height="44" rx="5.5" fill="url(#candleStripe)" stroke="#ffc4dd" stroke-width=".6"/>
+                <path d="M220 115v-5" stroke="#5b3a2a" stroke-width="1.8" stroke-linecap="round"/>
+              </g>
+              <g>
+                <rect x="239.5" y="115" width="11" height="44" rx="5.5" fill="url(#candleStripe)" stroke="#ffc4dd" stroke-width=".6"/>
+                <path d="M245 115v-5" stroke="#5b3a2a" stroke-width="1.8" stroke-linecap="round"/>
+              </g>
+              <g>
+                <rect x="264.5" y="115" width="11" height="44" rx="5.5" fill="url(#candleStripe)" stroke="#ffc4dd" stroke-width=".6"/>
+                <path d="M270 115v-5" stroke="#5b3a2a" stroke-width="1.8" stroke-linecap="round"/>
+              </g>
+            </g>
+
+            <!-- flames -->
+            <g id="flames" filter="url(#softGlow)">
+              <g transform="translate(170 109) scale(1.15)"><g class="flame" style="--c:0"><path d="M0 0C-8-7-8-19 0-31 8-19 8-7 0 0Z" fill="url(#flameGrad)"/><path d="M0-3C-3.6-8-3.6-14 0-20 3.6-14 3.6-8 0-3Z" fill="#fffbe6"/></g></g>
+              <g transform="translate(195 109) scale(1.15)"><g class="flame" style="--c:1"><path d="M0 0C-8-7-8-19 0-31 8-19 8-7 0 0Z" fill="url(#flameGrad)"/><path d="M0-3C-3.6-8-3.6-14 0-20 3.6-14 3.6-8 0-3Z" fill="#fffbe6"/></g></g>
+              <g transform="translate(220 109) scale(1.15)"><g class="flame" style="--c:2"><path d="M0 0C-8-7-8-19 0-31 8-19 8-7 0 0Z" fill="url(#flameGrad)"/><path d="M0-3C-3.6-8-3.6-14 0-20 3.6-14 3.6-8 0-3Z" fill="#fffbe6"/></g></g>
+              <g transform="translate(245 109) scale(1.15)"><g class="flame" style="--c:3"><path d="M0 0C-8-7-8-19 0-31 8-19 8-7 0 0Z" fill="url(#flameGrad)"/><path d="M0-3C-3.6-8-3.6-14 0-20 3.6-14 3.6-8 0-3Z" fill="#fffbe6"/></g></g>
+              <g transform="translate(270 109) scale(1.15)"><g class="flame" style="--c:4"><path d="M0 0C-8-7-8-19 0-31 8-19 8-7 0 0Z" fill="url(#flameGrad)"/><path d="M0-3C-3.6-8-3.6-14 0-20 3.6-14 3.6-8 0-3Z" fill="#fffbe6"/></g></g>
+            </g>
+
+            <!-- smoke -->
+            <g fill="none" stroke="#e3d6f0" stroke-width="2.6" stroke-linecap="round">
+              <g transform="translate(170 105)"><g class="smoke" style="--c:0"><path d="M0 0C-6-8 6-13 0-21-5-28 5-34 0-41"/></g></g>
+              <g transform="translate(195 105)"><g class="smoke" style="--c:1"><path d="M0 0C-6-8 6-13 0-21-5-28 5-34 0-41"/></g></g>
+              <g transform="translate(220 105)"><g class="smoke" style="--c:2"><path d="M0 0C-6-8 6-13 0-21-5-28 5-34 0-41"/></g></g>
+              <g transform="translate(245 105)"><g class="smoke" style="--c:3"><path d="M0 0C-6-8 6-13 0-21-5-28 5-34 0-41"/></g></g>
+              <g transform="translate(270 105)"><g class="smoke" style="--c:4"><path d="M0 0C-6-8 6-13 0-21-5-28 5-34 0-41"/></g></g>
+            </g>
+          </svg>
+        </div>
+
+        <div class="cake-actions">
+          <button class="btn primary" id="blowBtn" type="button">
+            <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 7.5h8.4a2.6 2.6 0 1 0-2.6-2.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              <path d="M3 12h12.4a2.6 2.6 0 1 1-2.6 2.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              <path d="M3 16.5h6.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+            เป่าเทียน
+          </button>
+          <button class="btn ghost" id="wishBtn" type="button" disabled>อธิษฐานเสร็จแล้ว ✨</button>
+        </div>
+        <p class="cake-hint" id="cakeHint">ค่อย ๆ เป่านะ ♡</p>
+      </div>
+    </section>
+
+    <!-- ================= CINEMA 2 ================= -->
+    <section class="screen cinema-screen" id="screen-cinema2" aria-label="คำอธิษฐาน">
+      <div class="subtitles stack" id="subs2"></div>
+    </section>
+
+    <!-- ================= BOXES ================= -->
+    <section class="screen boxes-screen" id="screen-boxes" aria-label="กล่องของขวัญ">
+      <div class="screen-inner">
+        <header class="screen-head" id="boxesHead">
+          <p class="kicker">Chapter III</p>
+          <h2>ของขวัญมี 3 กล่อง</h2>
+          <p class="lead">แต่จะมีสักกล่องไหมนะ... ที่มีของจริงอยู่ข้างใน</p>
+        </header>
+
+        <div class="boxes-stage">
+          <div class="boxes-floor" aria-hidden="true"></div>
+          <div class="boxes-grid" id="boxesGrid">
+            <button class="gift-box" type="button" data-box="1" data-skin="violet" aria-label="เปิดกล่องของขวัญกล่องที่ 1">
+              <span class="gbox-mount"></span>
+              <span class="gbox-label">I</span>
+            </button>
+            <button class="gift-box" type="button" data-box="2" data-skin="rose" aria-label="เปิดกล่องของขวัญกล่องที่ 2">
+              <span class="gbox-mount"></span>
+              <span class="gbox-label">II</span>
+            </button>
+            <button class="gift-box" type="button" data-box="3" data-skin="cyan" aria-label="เปิดกล่องของขวัญกล่องที่ 3">
+              <span class="gbox-mount"></span>
+              <span class="gbox-label">III</span>
+            </button>
+          </div>
+        </div>
+
+        <p class="box-count" id="boxCount">เปิดแล้ว 0 / 3</p>
+      </div>
+
+      <!-- joke message -->
+      <div class="box-modal" id="boxModal" hidden>
+        <div class="box-modal-card" role="dialog" aria-modal="true" aria-labelledby="boxModalMsg">
+          <span class="modal-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 9.5h16V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M3 9.5l1.5-3.4A1 1 0 0 1 5.4 5.5h13.2a1 1 0 0 1 .9.6L21 9.5M12 5.5V20" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M12 5.5C10.4 2.7 7 3 7 5.2c0 1.7 2.2 2.3 5 .3zm0 0c1.6-2.8 5-2.5 5-.3 0 1.7-2.2 2.3-5 .3z" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+          </span>
+          <p class="modal-eyebrow">อุ๊ย...</p>
+          <p class="modal-msg" id="boxModalMsg">ไม่มีอะไรให้หรอกนะ<br>ปีนี้ขอโทษจริงๆนะ</p>
+          <button class="btn ghost small" id="boxModalClose" type="button">ปิด</button>
+        </div>
+      </div>
+
+      <!-- after all three -->
+      <div class="boxes-outro" id="boxesOutro" hidden>
+        <div class="outro-lines" id="outroLines"></div>
+        <button class="btn primary" id="toRealGift" type="button" hidden>ไปดูของขวัญจริง ๆ 🎁</button>
+      </div>
+    </section>
+
+    <!-- ================= FINAL GIFT ================= -->
+    <section class="screen gift-screen" id="screen-gift" aria-label="ของขวัญ">
+      <div class="screen-inner">
+        <div class="gift-intro" id="giftIntro">
+          <p class="kicker">The last chapter</p>
+          <h2>ของขวัญจริง ๆ<br><span class="grad-text">อยู่ในกล่องนี้</span></h2>
+          <p class="lead">แตะที่กล่องเพื่อเปิดเลยนะ</p>
+
+          <div class="final-stage">
+            <span class="final-aura" aria-hidden="true"></span>
+            <span class="final-rings" aria-hidden="true"><i></i><i></i><i></i></span>
+            <button class="gift-box final-box" id="finalBox" type="button" data-skin="gold" aria-label="เปิดกล่องของขวัญใบสุดท้าย">
+              <span class="gbox-mount"></span>
+              <span class="gbox-beam" aria-hidden="true"></span>
+              <span class="gbox-hint">แตะเพื่อเปิด</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="gift-reveal" id="giftReveal" tabindex="-1" hidden>
+          <div class="reveal-grid">
+            <figure class="polaroid">
+              <div class="polaroid-photo">
+                <img src="assets/gift.jpg" width="447" height="447" alt="เสื้อฮู้ดสีดำลายปีก ของขวัญวันเกิด">
+                <span class="photo-sheen" aria-hidden="true"></span>
+              </div>
+              <figcaption class="polaroid-caption">for you, always <span aria-hidden="true">♡</span></figcaption>
+              <span class="tape t1" aria-hidden="true"></span>
+              <span class="tape t2" aria-hidden="true"></span>
+            </figure>
+
+            <div class="letter">
+              <span class="letter-seal" aria-hidden="true">♡</span>
+              <p class="kicker">Happy birthday</p>
+              <h2 class="letter-title">สุขสันต์วันเกิดนะคนเก่ง</h2>
+              <p class="blessing" id="blessing"></p>
+              <p class="signature">— จากเค้าคนนี้ <span aria-hidden="true">♡</span></p>
+            </div>
+          </div>
+
+          <div class="final-actions">
+            <p class="final-hearts" aria-hidden="true">♡　♥　♡</p>
+            <button class="btn ghost small" id="replay" type="button">ดูอีกครั้ง ↺</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/space.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
