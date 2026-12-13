@@ -1,5 +1,7 @@
 # 🎂 Birthday Surprise — จักรวาลเล็ก ๆ สำหรับเธอ
 
+**เว็บจริง:** https://sauceffer.github.io/birthday-surprise/
+
 เว็บเซอร์ไพรส์วันเกิดแบบ cinematic, ทำด้วย HTML / CSS / JavaScript ล้วน ไม่ต้องติดตั้งอะไร
 เปิดไฟล์ `index.html` ก็เล่นได้เลย (แนะนำให้เปิดผ่านเว็บเซิร์ฟเวอร์เพื่อให้เสียงทำงานครบ)
 
